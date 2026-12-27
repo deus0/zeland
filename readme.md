@@ -10,7 +10,7 @@
 
 [**Download**](#download) · [Play](#play) · [Build](#build-from-source) · [Layout](#layout)
 
-![A bear on a green hill among low poly trees](img/island.png)
+![A bear by a rock on a green hill, firs and a mountain behind](img/island.png)
 
 Zeland is young. There is an island to walk with a forest on it, and rocks to carry about. Climbing, gliding and things to collect are still to
 come: [what it's to be](doc/design.md), [what's next](doc/todo.md).
