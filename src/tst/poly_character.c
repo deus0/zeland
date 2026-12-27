@@ -3,7 +3,7 @@
 //  - a realm of its own from the menus (as tst void_player), the terrain its child (its clock the realm's)
 //  - zeland's: its characters have no voxel parts, zoxel adds them (prefab_characters3_add_voxels) for its voxel
 //    terrain, and in zoxel's build voxel systems read a poly terrain's missing chunk data (a segfault)
-//  - run: zox_tst_game=zeland bash bsh/tst.sh poly_character
+//  - run: cd zox && bash bsh/tst.sh poly_character --game zeland
 #define zox_tst_pc_radius 0.3f
 #define zox_tst_pc_height 1.0f
 byte zox_tst_pc_stage = 0;
@@ -12,13 +12,16 @@ entity zox_tst_pc_realm = 0;
 entity zox_tst_pc_terrain = 0;
 entity zox_tst_pc_character = 0;
 
-// the character's feet over the terrain's surface under it (0 resting on it)
+// the character's feet over where they rest (0 resting on it): on a slope a capsule touches with its side, so its lowest point is off the
+//  surface under it by what a round end leaves there
 static inline float zox_tst_pc_gap(ecs* world) {
     const float3 position = float3_sub(zox_getv(zox_tst_pc_character, Position3D), zox_getv(zox_tst_pc_terrain, Position3D));
     const PolyHeights* heights = zox_get(zox_tst_pc_terrain, PolyHeights);
     const float surface = collider_height_at(heights->value, zox_getv(zox_tst_pc_terrain, PolyCells),
         zox_getv(zox_tst_pc_terrain, Size2), position.x, position.z);
-    return position.y - zox_tst_pc_height / 2 - surface;
+    const float3 normal = collider_height_normal(heights->value, zox_getv(zox_tst_pc_terrain, PolyCells),
+        zox_getv(zox_tst_pc_terrain, Size2), position.x, position.z);
+    return position.y - zox_tst_pc_height / 2 - surface - zox_tst_pc_radius * (1 / normal.y - 1);
 }
 
 byte zox_tst_poly_character_ready(ecs* world) {

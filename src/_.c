@@ -1,5 +1,5 @@
 // Game Directory
-// zeland: walks a poly terrain (doc/plans/poly_terrains.md), no voxels; a capsule character on the island, an orbit camera
+// zeland: walks a poly terrain (the engine's src/terrains/poly), no voxels; a capsule character on the island, an orbit camera
 #include "eve/_.c"
 #include "dbg/_.c"
 #ifdef zox_tests
@@ -28,7 +28,7 @@ void import_zoxgame(ecs* world) {
     zox_game_type = zox_game_mode_poly;
     capsule_front_shade = 1;    // its character has a face to show which way it's turned
     zox_game_camera_mode = zox_camera_state_third_person;
-    // a quarter of the usual land till it's in chunks (doc/todo/zeland.md), so it can be full of trees and rocks
+    // a quarter of the usual land till it's in chunks (doc/todo.md), so it can be full of trees and rocks
     poly_terrain_cells = (int2) { 128, 128 };
     poly_terrain_size = (float2) { 256, 256 };
     // its look, after A Short Hike: olive greens in warm light, darks never black, big flat pixels (5 of 1080p's) with no

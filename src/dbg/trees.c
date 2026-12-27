@@ -1,4 +1,4 @@
-// --zeland-trees <folder>: pictures of its trees (models/poly/fun/tree.c), then quits (bsh/tools/view_trees.sh, with --autostart)
+// --zeland-trees <folder>: pictures of its trees (models/poly/fun/tree.c), then quits (bsh/trees.sh, with --autostart)
 //  - each kind, then all, small to tall and a seed each, over the sea in the sun; then the forest as it's played and from above
 #define zeland_trees_wait 120.0     // seconds, then it gives up
 #define zeland_trees_shots 6

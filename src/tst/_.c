@@ -1,5 +1,5 @@
 // tst: zeland_boot, zeland starts a game (--autostart) and plays: no voxel terrain, no character, a free camera, no errors (the game's ui skips what needs a character)
-//  - run: zox_tst_game=zeland bash bsh/tst.sh zeland_boot
+//  - run: cd zox && bash bsh/tst.sh zeland_boot --game zeland
 byte zox_tst_zeland_boot_ready(ecs* world) {
     (void) world;
     zox_tst_waiting = "the game and its player to play";

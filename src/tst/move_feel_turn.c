@@ -3,7 +3,7 @@
 //  - zeland: third person, its orbit camera (zoxel's test level is first person); no npcs or towns, a player alone
 //  - turns of 90 degrees right, 90 left, 180; every frame 1/60s, seed 666 (as move_feel, src/controllers/tst)
 //  - checks: each turn done in under 0.5s, swinging past at most 10 degrees
-//  - run: bash bsh/tst.sh move_feel_turn
+//  - run: cd zox && bash bsh/tst.sh move_feel_turn --game zeland
 #define zox_tst_mft_turns 3
 const float zox_tst_mft_angles[zox_tst_mft_turns] = { 90, -90, 180 };
 int zox_tst_mft_turn = 0;

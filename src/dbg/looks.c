@@ -1,5 +1,5 @@
 // --zeland-looks <folder>: pictures of zeland from the same places, with neither, one and both of Colour Grading and
-//  Pixelation, then quits (bsh/tools/view_zeland.sh, with --autostart)
+//  Pixelation, then quits (bsh/looks.sh, with --autostart)
 //  - its orbit camera on its character: as it's played, far off over the island, by a rock, and down at the ground; at each,
 //    once the camera's still, the four looks: <view>_<look>.bmp, and each one's frame time
 #define zeland_looks_wait 240.0     // seconds, then it gives up

@@ -3,7 +3,7 @@
 //  - its start has one of each size, all lying still on the ground they stand on (none sinks, none creeps down its slope)
 //  - by each in turn, the button pressed (the touch one: the same action as the mouse's and the gamepad's): the pebble and the
 //    boulder come up in its hands and are carried as it walks, pressed again they lie on the ground; the heavy one stays down
-//  - run: zox_tst_game=zeland bash bsh/tst.sh zeland_rocks (--record to watch); pictures zeland_rock_0.bmp to 2
+//  - run: cd zox && bash bsh/tst.sh zeland_rocks --game zeland (--record to watch); pictures zeland_rock_0.bmp to 2
 typedef struct {
     float crept;        // metres it moved lying there
     float sunk;         // its lowest corner in the ground
