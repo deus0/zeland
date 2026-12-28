@@ -7,10 +7,10 @@ Its reference is Lil Gator Game: few restrictions on how you move, many toys to 
 ## The base
 Walking, running, turning, jumping and the camera, right before anything's put on top.
 - its character is a placeholder: capsules on a skeleton (`spawn_capsule_body`, src/bones/ins/capsule_body.c), so it steps, balances,
-  braces and uses its hands as any body does ([bones.md](https://github.com/deus0/zoxel/blob/master/doc/modules/bones.md)). Its shape is one table to change
+  braces and uses its hands as any body does ([bones.md](https://github.com/deus0/zox/blob/master/doc/modules/bones.md)). Its shape is one table to change
 - the action button (left click, RT, the touch attack button) picks up the rock ahead, or puts down what it holds
 - a head that lags behind the body, and a body that leans into sharp turns (a skeleton's lean is there already)
-- the feel is judged by eye: `--record` makes a video of any test that draws ([tests.md](https://github.com/deus0/zoxel/blob/master/doc/engine/tests.md)); numbers by tst
+- the feel is judged by eye: `--record` makes a video of any test that draws ([tests.md](https://github.com/deus0/zox/blob/master/doc/engine/tests.md)); numbers by tst
   `move_feel_turn`
 
 ## Add-ons
@@ -22,7 +22,7 @@ Each its own state over the base movement, which stays as it is without them.
 - **Stamina**, if climbing and gliding need a limit: full again the moment it lands
 - **Ragdoll** for fun, on a button: bodies go limp already (`Limp`)
 - **Mesh colliders**: a rock collides as a box round it now, so it rests on its box's corners and not its own faces. A convex hull
-  of its mesh would do for rocks ([colliders](https://github.com/deus0/zoxel/blob/master/doc/modules/colliders.md))
+  of its mesh would do for rocks ([colliders](https://github.com/deus0/zox/blob/master/doc/modules/colliders.md))
 - **More to do with rocks**: throwing, stacking, rolling downhill
 
 - **Land in chunks**: the smooth terrain is one mesh and one grid of heights. In chunks, as voxel land is, bodies would be kept by the chunk
@@ -31,7 +31,7 @@ Each its own state over the base movement, which stays as it is without them.
 
 ## The land
 What's on the island to see, after A Short Hike's: flat colours in big pixels, olive and yellow greens against orange paths and teal
-water, shadows warm and never black. Colour Grading and Pixelation are on ([rendering.md](https://github.com/deus0/zoxel/blob/master/doc/modules/rendering.md#colour-grading)).
+water, shadows warm and never black. Colour Grading and Pixelation are on ([rendering.md](https://github.com/deus0/zox/blob/master/doc/modules/rendering.md#colour-grading)).
 - **Trees**: they stand but aren't solid, bodies walk through them: a trunk to bump into, brace on and climb
 - **The sea from afar** is covered in outlines (stripes in big pixels, all dark without): flat water seen at a low angle isn't an edge
 - **Bushes, flowers and tufts of grass**: small bright spots (yellow, white) to break up the green

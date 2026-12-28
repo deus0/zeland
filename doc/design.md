@@ -2,7 +2,7 @@
 
 A fun, cozy adventure about collecting: explore an island, find things, and have heart warming moments with who you meet there.
 
-What's to build is in [the todo](todo.md), its place among the games in [games.md](https://github.com/deus0/zoxel/blob/master/doc/design/games.md).
+What's to build is in [the todo](todo.md), its place among the games in [games.md](https://github.com/deus0/zox/blob/master/doc/design/games.md).
 
 **Contents:** [What it is](#what-it-is) · [Inspirations](#inspirations) · [How it looks](#how-it-looks) · [How it plays](#how-it-plays) · [To decide](#to-decide)
 
@@ -28,7 +28,7 @@ The main four, and what each is loved for:
 - Big flat pixels, 216 rows of them up the screen, no grain and no dark corners
 - Low poly and flat shaded, a line round what stands out
 - Its camera's grade and pixels are set in [src](../src/_.c), the effects are the engine's
-  ([rendering.md](https://github.com/deus0/zoxel/blob/master/doc/modules/rendering.md#colour-grading)); a player can turn either off
+  ([rendering.md](https://github.com/deus0/zox/blob/master/doc/modules/rendering.md#colour-grading)); a player can turn either off
 
 ## How it plays
 - Third person, walking, running and jumping over smooth land; climbing, gliding and sliding to come
