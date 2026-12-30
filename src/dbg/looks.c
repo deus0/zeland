@@ -101,8 +101,8 @@ void zeland_looks_system(iter* it) {
             looks->frames = 0;
         }
         if (!looks->frames) {
-            set_app_setting_byte(world, main_app, "Colour Grading", looks->look & 1);
-            set_app_setting_byte(world, main_app, "Pixelation", looks->look >> 1);
+            set_setting_byte(world, get_settings(world), "Colour Grading", looks->look & 1);
+            set_setting_byte(world, get_settings(world), "Pixelation", looks->look >> 1);
         } else if (looks->frames == zeland_looks_settle) {
             looks->from = now;
         } else if (looks->frames == zeland_looks_settle + zeland_looks_timed) {

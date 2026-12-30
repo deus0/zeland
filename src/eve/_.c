@@ -98,7 +98,7 @@ void player_state_zeland(iter* it) {
         spawn_capsule_collider(world, character, radius, height, float3_zero);
         zox_setv(character, Bounds3D, ((float3) { radius, height / 2, 0.15f }));
         zox_setv(character, GenerateCharacter, 0);     // its body's made here, not from parts
-        spawn_capsule_body(world, character, height, 30, (color_rgb) { 235, 130, 70 });
+        spawn_capsule_body(world, character, height, 30, (color_rgb) { 235, 130, 70 }, 0);
         zeland_rocks_scatter(world, terrain, zox_getv(realm, Seed), position);
         zeland_trees_scatter(world, terrain, zox_getv(realm, Seed), position);
         zox_setv(e, PlayerStateTarget, zox_player_state_play_trigger);

@@ -33,11 +33,13 @@ void import_zoxgame(ecs* world) {
     poly_terrain_size = (float2) { 256, 256 };
     // its look, after A Short Hike: olive greens in warm light, darks never black, big flat pixels (5 of 1080p's) with no
     //  grain over them nor dark corners; its player's to change (Video tab)
+    zox_disable_post_processing = 0;    // the engine has it off till a game turns it on
     zox_color_grading = 1;
     zox_pixelation = 1;
     zox_noise_strength = 0;
     zox_vignette = 0;
     if (zox_valid(prefab_camera_game)) {
+        add_prefab_post_processing(world, prefab_camera_game);    // its effects first, or they come later with the engine's grade
         camera_set_grading(world, prefab_camera_game, 1, 0.02f, 0.93f, 1.2f, 0.9f);
         zox_setv(prefab_camera_game, CameraPixelRows, 216);
     }
