@@ -1,0 +1,56 @@
+# zeland's player shown off, for bash bsh/tour.sh (zox's play_clip): 60 frames a second, a line a frame
+# walks, stops, runs, stops
+hold w
+wait 84
+let w
+wait 48
+hold lshift
+hold w
+wait 96
+let w
+let lshift
+wait 48
+# to its right, left and back
+hold d
+wait 60
+let d
+hold a
+wait 60
+let a
+hold s
+wait 60
+let s
+wait 42
+# a hop, then a running jump
+hold space
+wait 4
+let space
+wait 66
+hold lshift
+hold w
+wait 48
+hold space
+wait 24
+let space
+wait 72
+# running round, back towards the camera
+let w
+hold d
+wait 72
+let d
+hold s
+wait 72
+let s
+let lshift
+wait 48
+# up the hill, a jump on it
+hold lshift
+hold w
+wait 180
+hold space
+wait 24
+let space
+wait 90
+let w
+let lshift
+wait 72

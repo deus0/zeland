@@ -39,6 +39,11 @@ static void zeland_trees_scatter(ecs* world, entity terrain, lint seed, float3 s
             // its foot down in the slope, so none of it's off the ground
             const float down = form.trunk * sqrtf(1 - normal.y * normal.y) / normal.y + 0.02f;
             const entity e = spawn_tree_mesh(world, terrain, float3_sub(place, (float3) { 0, down, 0 }), shape, form);
+            zox_setv(e, CameraBlock, ((float3) { form.crown * 0.8f, tall * form.bare, tall }));     // its leaves
+            zox_setv(e, Rotation3D, quaternion_identity);
+            zox_setv(e, Bounds3D, ((float3) { form.trunk * 0.8f, tall * 0.5f, form.trunk * 0.8f }));    // its trunk's solid
+            zox_setv(e, ColliderOffset, ((float3) { 0, tall * 0.5f, 0 }));
+            zox_add(e, SolidBox);
             zox_add(e, DisableParentTransform);     // its own place, not its island's
             count++;
         }

@@ -1,5 +1,6 @@
 // Game Directory
 // zeland: walks a poly terrain (the engine's src/terrains/poly), no voxels; a capsule character on the island, an orbit camera
+#include "set/feel.c"
 #include "eve/_.c"
 #include "dbg/_.c"
 #ifdef zox_tests
@@ -26,6 +27,7 @@ void import_zoxgame(ecs* world) {
     zox_module(zoxgame);
     game_name = "zeland";
     zox_game_type = zox_game_mode_poly;
+    set_zeland_feel();
     capsule_front_shade = 1;    // its character has a face to show which way it's turned
     zox_game_camera_mode = zox_camera_state_third_person;
     // a quarter of the usual land till it's in chunks (doc/todo.md), so it can be full of trees and rocks

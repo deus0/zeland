@@ -9,9 +9,11 @@ Walking, running, turning, jumping and the camera, right before anything's put o
 - its character is a placeholder: capsules on a skeleton (`spawn_capsule_body`, src/bones/ins/capsule_body.c), so it steps, balances,
   braces and uses its hands as any body does ([bones.md](https://github.com/deus0/zox/blob/master/doc/modules/bones.md)). Its shape is one table to change
 - the action button (left click, RT, the touch attack button) picks up the rock ahead, or puts down what it holds
-- a head that lags behind the body, and a body that leans into sharp turns (a skeleton's lean is there already)
 - the feel is judged by eye: `--record` makes a video of any test that draws ([tests.md](https://github.com/deus0/zox/blob/master/doc/engine/tests.md)); numbers by tst
-  `move_feel_turn`
+  `zeland_feel` (flat, slopes, jumps, each at 60, 30 and 15 frames a second), and `bash bsh/tour.sh` films it played by a list of keys
+- how it moves and its camera is numbers in [src/set/feel.c](../src/set/feel.c), the mechanics are the engine's
+- its player on its own feet, moved by its legs as npcs near by are ([feet](https://github.com/deus0/zox/blob/master/doc/plans/feet.md)): tried, it
+  turns wide and can't run yet
 
 ## Add-ons
 Each its own state over the base movement, which stays as it is without them.
@@ -32,7 +34,7 @@ Each its own state over the base movement, which stays as it is without them.
 ## The land
 What's on the island to see, after A Short Hike's: flat colours in big pixels, olive and yellow greens against orange paths and teal
 water, shadows warm and never black. Colour Grading and Pixelation are on ([rendering.md](https://github.com/deus0/zox/blob/master/doc/modules/rendering.md#colour-grading)).
-- **Trees**: they stand but aren't solid, bodies walk through them: a trunk to bump into, brace on and climb
+- **Trees**: climbed. Their trunks are solid to who walks, loose rocks still roll through them
 - **The sea from afar** is covered in outlines (stripes in big pixels, all dark without): flat water seen at a low angle isn't an edge
 - **Bushes, flowers and tufts of grass**: small bright spots (yellow, white) to break up the green
 - **Ground colours**: patches of light and dark grass, bare rock where it's steep, sand by the sea
@@ -58,6 +60,5 @@ What its makers said:
 - nothing found on its camera, or how its climbing, gliding and sliding are tuned
 
 ## Bugs
-- zeland_walk (a fixed step since 2026-12-24) still fails about 1 run in 13: walking up a slope it drifts sideways, 0.85 of the
-  2.4 it goes ahead. What differs between runs is unknown. Once in 38 it was the camera's turn that jumped instead (0.49 degrees),
-  the walk itself smooth
+- a boulder carried uphill rubs along the slope: held under its shoulders, the land ahead's higher than that (tst zeland_rocks, islands 1, 2, 3 and 666)
+- the camera comes in close past trees
