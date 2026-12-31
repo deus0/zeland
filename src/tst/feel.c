@@ -76,6 +76,7 @@ typedef struct {
     float leans;        // its upper body's most lean, speeding up and turning (1 is 45 degrees)
     float sways;        // and stopping, back past upright
     float trails;       // degrees its head was off its body's front, the most
+    float limbs;        // radians its arm swung off its pose
     float dips;         // of a crouch, its knees' most bend
     float aside;        // metres a shove took it aside
     float tips;         // of a leg, its middle was off its feet
@@ -198,6 +199,8 @@ static void feel_measure(ecs* world, entity character, entity camera, entity ter
     } else {
         r->sways = fmaxf(r->sways, lean);
     }
+    const entity arm = zox_get_link(world, skeleton, ShoulderBoneLink);
+    r->limbs = zox_valid(arm) && zox_has(arm, JointDrive) ? fmaxf(r->limbs, float3_length(zox_get(arm, JointDrive)->value.loose)) : 0;
     r->dips = fmaxf(r->dips, zox_getv(skeleton, LandDip));
     r->trails = zox_valid(head) ? fmaxf(r->trails, feel_angle(float4_rotate_float3(zox_getv(head, Rotation3D), float3_forward), front)) : 0;
     const body_balance* balance = &zox_get(skeleton, Balance)->value;
@@ -334,8 +337,8 @@ static void zox_tst_zeland_feel_check(ecs* world) {
         zox_log("[tst] [metric] zeland_feel [%s]: top [%.2f] in [%.2f]s, stops [%.2f]s [%.2f]m, turns [%.2f]s, off [%.1f] faces [%.0f], "
             "air [%.2f] high [%.2f] aloft [%.2f] jumps [%.2f], camera turns [%.0f] jolts [%.0f] shakes [%.0f] low [%.2f]", c->name, r->top, r->gets, r->stops,
             r->slid, r->turns, r->off, r->faces, r->air, r->high, r->aloft, r->jumps, r->camera_turn, r->camera_jolt, r->shake, r->camera_low);
-        zox_log("[tst] [metric] zeland_feel [%s] body: leans [%.2f], stopping [%.2f], its head trails [%.0f] degrees, dips [%.2f], shoved aside [%.2f]m, tips [%.2f]m, fell [%i]",
-            c->name, r->leans, r->sways, r->trails, r->dips, r->aside, r->tips, r->fell);
+        zox_log("[tst] [metric] zeland_feel [%s] body: leans [%.2f], stopping [%.2f], its head trails [%.0f] degrees, arms swing [%.2f], dips [%.2f], shoved aside [%.2f]m, tips [%.2f]m, fell [%i]",
+            c->name, r->leans, r->sways, r->trails, r->limbs, r->dips, r->aside, r->tips, r->fell);
         zox_tst_check(!r->fell, "[%s] fell over", c->name);
         const byte moves = !!(c->then & (feel_w | feel_a | feel_s | feel_d));
         if (c->shove > 0) {
@@ -346,6 +349,7 @@ static void zox_tst_zeland_feel_check(ecs* world) {
         }
         if (moves) {
             zox_tst_check(r->leans > 0.1f && r->sways > 0.1f, "[%s] stood stiff: leant [%.2f], stopping [%.2f]", c->name, r->leans, r->sways);
+            zox_tst_check(r->limbs > 0.05f, "[%s] its arms hung stiff [%.2f]", c->name, r->limbs);
             zox_tst_check(r->gets < 0.45f + 2 * frame, "[%s] took [%.2f]s to get going", c->name, r->gets);
             zox_tst_check(r->stops < 0.6f + 2 * frame, "[%s] took [%.2f]s to stop", c->name, r->stops);
             zox_tst_check(r->off < (c->part == feel_slopes ? 2 : 6), "[%s] went [%.1f] degrees off the way it was asked", c->name, r->off);

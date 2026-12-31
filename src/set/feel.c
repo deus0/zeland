@@ -32,6 +32,18 @@ static void set_zeland_feel(void) {
     motion_lean_damp = 0.4f;
     head_trail = 0.6f;
     head_loll = 0.5f;
+    walk_waddle = 0.13f;
+    walk_twist = 0.28f;
+    walk_hips_turn = 0.2f;
+    walk_hips_drop = 0.08f;
+    hips_ground = 0.6f;
+    walk_climb_lean = 0.35f;
+    walk_dip_bow = 0.6f;
+    idle_shift = 0.09f;
+    idle_breathe = 0.05f;
+    limb_loose = 0.5f;
+    limb_loose_hold = 3;
+    head_loose_share = 1;
     // its camera, for one a metre tall
     orbit_distance = 4.6f;
     orbit_height = 0.6f;

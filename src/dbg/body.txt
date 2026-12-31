@@ -1,0 +1,33 @@
+# zeland's player from close by, how its body moves: bash bsh/tour.sh body
+wheel 9
+wait 60
+# it stands, walks, stops
+wait 30
+hold a
+wait 54
+let a
+wait 48
+# runs, stops
+hold lshift
+hold d
+wait 54
+let d
+wait 48
+# runs, turns back, stops
+hold a
+wait 36
+let a
+hold d
+wait 36
+let d
+let lshift
+wait 48
+# hops, then a high jump
+hold space
+wait 4
+let space
+wait 60
+hold space
+wait 24
+let space
+wait 72

@@ -11,6 +11,7 @@ Walking, running, turning, jumping and the camera, right before anything's put o
 - the action button (left click, RT, the touch attack button) picks up the rock ahead, or puts down what it holds
 - the feel is judged by eye: `--record` makes a video of any test that draws ([tests.md](https://github.com/deus0/zox/blob/master/doc/engine/tests.md)); numbers by tst
   `zeland_feel` (flat, slopes, jumps, each at 60, 30 and 15 frames a second), and `bash bsh/tour.sh` films it played by a list of keys
+  (`bash bsh/tour.sh body` from close by, how its body moves)
 - how it moves and its camera is numbers in [src/set/feel.c](../src/set/feel.c), the mechanics are the engine's
 - its player on its own feet, moved by its legs as npcs near by are ([feet](https://github.com/deus0/zox/blob/master/doc/plans/feet.md)): tried, it
   turns wide and can't run yet
