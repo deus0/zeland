@@ -1,0 +1,32 @@
+# Zeland
+
+- A short hike
+    - the island and cozy vibes
+    - npc dialogues and story
+- lil gator game
+    - movement
+    - exploring
+    - climbing
+    - collecting
+- A night in the woods
+    - music
+    - vibes
+- smushi come home
+    - simple delivery quests
+    = unique npcs
+- ooblets
+    - dancing
+    - farm mechanics at base
+    - catch creatures
+- haven park
+    - island too
+    - simple base build with placements
+    - chill vibes
+- mario odysee / hat in time
+    - platforming
+    - movement
+    - third person camera
+- animal crossing
+    - chibi animal characters
+    - chill vibes
+    - decor
