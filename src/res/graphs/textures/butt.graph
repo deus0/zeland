@@ -1,0 +1,15 @@
+# the headbutt's button: a round head, its ears, and what it hits. Places are pixels of 32 by 32, y up
+texture butt size=32
+
+swatch ink color=28,24,46
+swatch paper color=250,246,234
+swatch hit color=250,206,92
+
+box ear_a position=3,19 size=8,8 color=ink round=4 shade=0
+box ear_b position=13,21 size=8,8 color=ink round=4 shade=0
+box head position=2,4 size=20,20 color=ink round=10 shade=0
+box face position=4,6 size=16,16 color=paper round=8 shade=0
+box eye position=14,13 size=3,5 color=ink round=1 shade=0
+box spark_a position=25,12 size=5,3 color=hit shade=0
+box spark_b position=23,19 size=3,6 color=hit shade=0
+box spark_c position=23,2 size=3,6 color=hit shade=0

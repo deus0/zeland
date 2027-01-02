@@ -1,0 +1,7 @@
+# a flower's petals, and the soft green of its stem: nearly plain, faint veins along it. Light, its colour its material's
+texture petal size=32 tile=1
+fill color=226,224,218
+clouds color=196,192,186 count=3 amount=0.4 cover=0.5
+scratches color=186,180,176 count=18 length=12 width=1 amount=0.35
+scratches color=255,255,250 count=20 length=9 width=2 amount=0.5
+vary amount=3

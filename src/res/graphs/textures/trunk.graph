@@ -1,0 +1,7 @@
+# a tree's bark: broad ridges up it, dark between them. Light, its colour its material's
+texture trunk size=64 tile=1
+fill color=206,198,188
+scratches color=250,242,230 count=26 length=26 width=4 turn=90 fan=8 amount=0.6
+scratches color=112,98,88 count=30 length=24 width=2.4 turn=90 fan=10 amount=0.8
+clouds color=186,200,160 count=3 amount=0.4 cover=0.25 soft=0.1
+vary amount=5

@@ -1,0 +1,35 @@
+# a spray of little bells: stems that bow over, a few hung along the end of each
+build bluebell
+roll stems=4,3,5,1 bells=3,2,4,1
+value seed=1 petal=128,124,226 green=92,152,84
+texture skin from=petal
+material petal_look texture=skin color=$petal brightness=1.15
+material green_look texture=skin color=$green
+
+each i=1,$stems
+value way=360/$stems*$i+random($seed*31+$i,-25,25) up=random($seed*13+$i,0.26,0.4)
+tube stem points=0,-0.05,0,sin($way)*0.05,$up*0.75,cos($way)*0.05,sin($way)*0.12,$up,cos($way)*0.12,sin($way)*0.2,$up*0.9,cos($way)*0.2 thick=0.016 sides=4 steps=2 end=0.6
+combine green of=stem if=less($i,2)
+combine green of=green,stem if=less(1,$i)
+each k=1,$bells
+value out=0.07+$k*0.13/$bells
+revolve bell points=0.034,0,0.022,0.024,0.018,0.045,0,0.056 sides=5
+transform of=bell at=sin($way)*$out,$up*0.99-0.06-$out*0.1,cos($way)*$out
+combine cups of=bell if=less($i*10+$k,12)
+combine cups of=cups,bell if=less(11,$i*10+$k)
+next
+next
+box leaf at=0,0,0.12 size=0.035,0.012,0.24
+taper of=leaf to=0.25 axis=z
+transform of=leaf turn=-40,0,0
+repeat of=leaf count=7 turn=0,51,0
+jitter of=leaf turn=10,18,8 size=0.3 seed=$seed
+combine green of=green,leaf
+vary of=cups amount=0.1 seed=$seed
+uv mapping of=green as=box size=0.3
+uv mapping of=cups as=box size=0.3
+apply material of=green material=green_look
+apply material of=cups material=petal_look
+combine whole of=green,cups
+generate mesh drawn of=whole
+spawn mesh of=drawn solid=no

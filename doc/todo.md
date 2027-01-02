@@ -28,19 +28,20 @@ Each its own state over the base movement, which stays as it is without them.
   of its mesh would do for rocks ([colliders](https://github.com/deus0/zox/blob/master/doc/modules/colliders.md))
 - **More to do with rocks**: throwing, stacking, rolling downhill
 
-- **Land in chunks**: the smooth terrain is one mesh and one grid of heights. In chunks, as voxel land is, bodies would be kept by the chunk
-  they're in; far chunks could rest and draw simpler, and the island grow
-  back from 256m to 512 (a quarter of the land since 2026-12-27, so it can be full of trees and rocks)
+- **Crossing the sea**: islands go on for ever (plains, hills and mountains, made as you near them) but there's only walking to them over the sea bed. A boat, swimming or a long glide
+- **More for the folk to do**: they stroll near home and say a few lines each. Things they want, and remember
+- **Animal kinds**: one's a table of capsules ([src/folk/animals.c](../src/folk/animals.c)), a neighbour a line in [people.c](../src/folk/people.c)
 
 ## The land
+What grows on a chunk comes with it, by the land's seed and where it is ([src/wild/grow.c](../src/wild/grow.c)): it's the same when you're back. Pictures: `bash bsh/trees.sh` of the land, `bash bsh/life.sh` of who's on it.
+
 What's on the island to see, after A Short Hike's: flat colours in big pixels, olive and yellow greens against orange paths and teal
 water, shadows warm and never black. Colour Grading and Pixelation are on ([rendering.md](https://github.com/deus0/zox/blob/master/doc/modules/rendering.md#colour-grading)).
-- **Trees**: climbed. Their trunks are solid to who walks, loose rocks still roll through them
-- **The sea from afar** is covered in outlines (stripes in big pixels, all dark without): flat water seen at a low angle isn't an edge
-- **Bushes, flowers and tufts of grass**: small bright spots (yellow, white) to break up the green
-- **Ground colours**: patches of light and dark grass, bare rock where it's steep, sand by the sea
+- **Trees**: climbed. Made by node graphs, bark and leaves too ([src/res/graphs](../src/res/graphs)), three kinds in a few shapes each, drawn as copies. Their trunks are solid to who walks, loose rocks still roll through them
+- **Bushes and tufts of grass**, beside the daisies, tulips and bluebells there are: small bright spots (yellow, white) to break up the green
+- **Ground**: blended from four textures, `src/res/graphs/textures` (meadow, beach, crag, firn), where each lies in [src/set/land.c](../src/set/land.c). More kinds of grass next
 - **Paths**: trodden orange earth that leads the eye from the start to the peak
-- **Rivers, a lake and a waterfall**: teal, a pale line where water meets land, white foam where it falls
+- **Rivers, a lake and a waterfall**, as its sea is ([how](https://github.com/deus0/zox/blob/master/doc/engine/shaders.md#water)): teal, a pale line where water meets land, white foam where it falls
 - **Bridges**: planks over the rivers, on the paths
 - **Cliffs and big boulders**: pale pinkish rock with drawn cracks, to climb and glide from
 - **Trails in the air**: thin white lines behind a glide, and leaves or birds that show the wind

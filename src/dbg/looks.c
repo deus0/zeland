@@ -1,6 +1,6 @@
 // --zeland-looks <folder>: pictures of zeland from the same places, with neither, one and both of Colour Grading and
 //  Pixelation, then quits (bsh/looks.sh, with --autostart)
-//  - its orbit camera on its character: as it's played, far off over the island, by a rock, and down at the ground; at each,
+//  - its orbit camera on its character: as it's played, far off over the island, by a rock, down at the ground, and the whole mountain; at each,
 //    once the camera's still, the four looks: <view>_<look>.bmp, and each one's frame time
 #define zeland_looks_wait 240.0     // seconds, then it gives up
 #define zeland_looks_settle 5       // frames for a setting to show
@@ -24,6 +24,7 @@ static const zeland_view zeland_views[] = {
     { "2_overview", 48, 0.42f, 0.5f, 0 },
     { "3_rock", 2.6f, 0.3f, 1.1f, 1 },
     { "4_ground", 4, 0.9f, 2.4f, 1 },
+    { "5_mountain", 210, 0.3f, 0.6f, 0 },     // the whole of it, its far chunks coarse
 };
 #define zeland_views_count (int) (sizeof(zeland_views) / sizeof(*zeland_views))
 
@@ -41,12 +42,10 @@ static void zeland_looks_by_rock(ecs* world, entity character) {
         }
     zox_each_end();
     const entity terrain = zox_get_link(world, character, TerrainLink);
-    collider_heights3 ground;
-    if (nearest == 1000 || !zox_valid(terrain) || !poly_ground(world, terrain, &ground)) {
+    if (nearest == 1000 || !zox_valid(terrain)) {
         return;
     }
-    const float3 origin = zox_getv(terrain, Position3D);
-    at.y = origin.y + collider_height_at(ground.heights, ground.cells, ground.size, at.x - origin.x, at.z - origin.z) + 0.52f;
+    at.y = poly_height_at(world, terrain, at, NULL) + 0.52f;
     zox_setv(character, Position3D, at);
     zox_setv(character, Velocity3D, float3_zero);
 }

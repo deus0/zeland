@@ -1,0 +1,6 @@
+# dry sand, the wind's low ridges over it
+texture beach size=64 tile=1
+fill color=222,204,150
+clouds color=236,220,172 count=2 stretch=5 amount=0.6 cover=0.5
+clouds color=200,178,126 count=5 stretch=6 amount=0.35 cover=0.35
+vary amount=6

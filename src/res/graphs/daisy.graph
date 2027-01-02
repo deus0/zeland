@@ -1,0 +1,41 @@
+# a clump of daisies, half a metre over: round flat heads of petals on thin stems, a few leaves at their feet
+build daisy
+roll heads=4,3,6,1 petals=9,7,11,1 reach=0.085,0.07,0.1
+value seed=1 petal=250,246,236 heart=246,190,60 green=120,176,72
+texture skin from=petal
+material petal_look texture=skin color=$petal brightness=1.1
+material heart_look texture=skin color=$heart brightness=1.1
+material green_look texture=skin color=$green
+
+each i=1,$heads
+value way=360/$heads*$i+random($seed*31+$i,-30,30) far=random($seed*17+$i,0.06,0.22) up=random($seed*13+$i,0.2,0.36)
+tube stem points=sin($way)*$far*0.4,-0.05,cos($way)*$far*0.4,sin($way)*$far*0.6,$up*0.6,cos($way)*$far*0.6,sin($way)*$far,$up,cos($way)*$far thick=0.018 sides=4 steps=2
+combine green of=stem if=less($i,2)
+combine green of=green,stem if=less(1,$i)
+box blade at=0,0,$reach*0.62 size=$reach*0.46,0.012,$reach
+taper of=blade to=0.55 axis=z
+repeat of=blade count=$petals turn=0,360/$petals,0
+transform of=blade turn=random($seed*7+$i,-16,16),0,random($seed*5+$i,-16,16)
+transform of=blade at=sin($way)*$far,$up,cos($way)*$far
+combine petals_all of=blade if=less($i,2)
+combine petals_all of=petals_all,blade if=less(1,$i)
+ball heart at=sin($way)*$far,$up-0.012,cos($way)*$far size=$reach*0.6,0.045,$reach*0.6 sides=6
+combine hearts of=heart if=less($i,2)
+combine hearts of=hearts,heart if=less(1,$i)
+next
+box leaf at=0,0,0.1 size=0.045,0.012,0.2
+taper of=leaf to=0.3 axis=z
+transform of=leaf turn=-28,0,0
+repeat of=leaf count=6 turn=0,60,0
+jitter of=leaf turn=8,20,8 size=0.25 seed=$seed
+combine green of=green,leaf
+vary of=petals_all amount=0.08 seed=$seed
+uv mapping of=green as=box size=0.3
+uv mapping of=petals_all as=box size=0.3
+uv mapping of=hearts as=box size=0.3
+apply material of=green material=green_look
+apply material of=petals_all material=petal_look
+apply material of=hearts material=heart_look
+combine whole of=green,petals_all,hearts
+generate mesh drawn of=whole
+spawn mesh of=drawn solid=no

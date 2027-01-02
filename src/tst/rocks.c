@@ -35,13 +35,11 @@ static entity zox_tst_zeland_rock_find(ecs* world, int size, float3 at) {
 // its lowest corner over the ground
 static float zox_tst_zeland_rock_over(ecs* world, entity e) {
     const entity terrain = zox_get_link(world, e, TerrainLink);
-    collider_heights3 ground;
-    poly_ground(world, terrain, &ground);
-    const obb box = obb_new(float3_sub(zox_getv(e, Position3D), zox_getv(terrain, Position3D)), zox_getv(e, Rotation3D), zox_getv(e, Bounds3D));
+    const obb box = obb_new(zox_getv(e, Position3D), zox_getv(e, Rotation3D), zox_getv(e, Bounds3D));
     float least = 1e9f;
     for (int k = 0; k < 8; k++) {
         const float3 corner = float3_add(box.centre, obb_corner(&box, k));
-        least = fminf(least, corner.y - collider_height_at(ground.heights, ground.cells, ground.size, corner.x, corner.z));
+        least = fminf(least, corner.y - poly_height_at(world, terrain, corner, NULL));
     }
     return least;
 }
@@ -49,12 +47,10 @@ static float zox_tst_zeland_rock_over(ecs* world, entity e) {
 // moved right beside it, an arm off, on the ground there and facing it
 static void zox_tst_zeland_rock_stand(ecs* world, entity character, entity rock) {
     const entity terrain = zox_get_link(world, rock, TerrainLink);
-    const float3 origin = zox_getv(terrain, Position3D), at = zox_getv(rock, Position3D);
-    collider_heights3 ground;
-    poly_ground(world, terrain, &ground);
+    const float3 at = zox_getv(rock, Position3D);
     const obb box = obb_new(at, zox_getv(rock, Rotation3D), zox_getv(rock, Bounds3D));
     float3 place = { at.x, 0, at.z + obb_reach(&box, float3_forward) + 0.3f };
-    place.y = origin.y + collider_height_at(ground.heights, ground.cells, ground.size, place.x - origin.x, place.z - origin.z) + 0.52f;
+    place.y = poly_height_at(world, terrain, place, NULL) + 0.52f;
     zox_setv(character, Position3D, place);
     zox_setv(character, Velocity3D, float3_zero);
     zox_setv(character, Rotation3D, quaternion_from_axis_angle(float3_up, (float) M_PI));
@@ -74,6 +70,9 @@ static byte zox_tst_zeland_rocks_ready(ecs* world) {
     const int f = ++zox_tst_zeland_rock_frame;
     zox_tst_progress((zox_tst_zeland_rock_now + 2) * 10000 + f);
     if (zox_tst_zeland_rock_now < 0) {
+        zox_each_begin(ZelandBeast);    // none of who lives here in its way
+            zox_delete(e);
+        zox_each_end();
         zox_tst_waiting = "the rocks to lie";
         for (int i = 0; i < zeland_rock_sizes && f == 60; i++) {
             zox_tst_zeland_rock_ones[i] = zox_tst_zeland_rock_find(world, i, zox_getv(character, Position3D));

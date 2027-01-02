@@ -1,6 +1,15 @@
 
-#include "rocks.c"
-#include "trees.c"
+// its buttons where it's played by touch, one over the other
+static void zeland_touch_buttons(ecs* world) {
+    static byte made;
+    if (made) {
+        return;
+    }
+    made = 1;
+    add_touch_button(world, (TouchButton) { .click = { &button_event_jump }, .corner = float2_bottom_right, .graph = texture_graph_arrow });
+    add_touch_button(world, (TouchButton) { .click = { &button_event_attack }, .corner = float2_bottom_right, .place = 1, .graph = find_texture_graph(world, "hand") });
+    add_touch_button(world, (TouchButton) { .click = { &button_event_butt }, .corner = float2_bottom_right, .place = 2, .graph = find_texture_graph(world, "butt") });
+}
 
 // the game's state changed (its core Dirty): at boot, the start menu
 void game_state_zeland(iter* it) {
@@ -11,6 +20,8 @@ void game_state_zeland(iter* it) {
         zox_sys_i(GameState, state);
         if (state->value == zox_game_boot) {
             spawn_boot_menu(world);
+            zeland_touch_buttons(world);
+            spawn_folk_letters(world);
         }
     }
 }
@@ -50,7 +61,7 @@ static void zeland_action(iter* it) {
     }
 }
 
-// a player loading into a game: its character on the island's middle (capsules), the island's rocks and trees, the orbit camera on it, then plays
+// a player loading into a game: its character on the middle island (capsules), what grows on them, the orbit camera on it, then plays
 void player_state_zeland(iter* it) {
     const float radius = 0.25f;
     const float height = 1.0f;
@@ -73,21 +84,18 @@ void player_state_zeland(iter* it) {
             zox_loge("[zeland] no camera or poly terrain to start on");
             continue;
         }
-        const PolyHeights* heights = zox_get(terrain, PolyHeights);
-        const float2 size = zox_getv(terrain, Size2);
+        const float out = poly_terrain_island / 2;
         // from the peak south (+z) to the first flat low ground (under 40% of the mountain's height, under ~18 degrees,
         //  above the sea): it faces the mountain
-        const int2 cells = zox_getv(terrain, PolyCells);
-        float z = size.y / 2;
-        float ground = 0;
-        for (; z < size.y; z += 1) {
-            ground = collider_height_at(heights->value, cells, size, size.x / 2, z);
-            const float3 normal = collider_height_normal(heights->value, cells, size, size.x / 2, z);
+        float z = 0, ground = 0;
+        for (; z < out; z += 1) {
+            float3 normal;
+            ground = poly_height_at(world, terrain, (float3) { 0, 0, z }, &normal);
             if (ground < poly_terrain_height * 0.4f && ground > poly_terrain_sea + 1 && normal.y > 0.95f) {
                 break;
             }
         }
-        const float3 position = { 0, ground + height, z - size.y / 2 };
+        const float3 position = { 0, ground + height, z };
         const entity character = spawn_character3_player(world, prefab_character3, e, realm, terrain,
             zox_getv(realm, Seed), position, quaternion_identity, "zeland_player");
         zox_remove(character, DisableMovement);     // no chunks to wait for
@@ -99,8 +107,10 @@ void player_state_zeland(iter* it) {
         zox_setv(character, Bounds3D, ((float3) { radius, height / 2, 0.15f }));
         zox_setv(character, GenerateCharacter, 0);     // its body's made here, not from parts
         spawn_capsule_body(world, character, height, 30, (color_rgb) { 235, 130, 70 }, 0);
-        zeland_rocks_scatter(world, terrain, zox_getv(realm, Seed), position);
-        zeland_trees_scatter(world, terrain, zox_getv(realm, Seed), position);
+        zeland_wild_begin(world, terrain, position);
+        zox_set_link(world, camera, StreamLink, terrain);      // its land's streamed round it
+        zox_setv(camera, CameraFarDistance, zeland_far);
+        zox_setv(camera, CameraNearDistance, zeland_near);
         zox_setv(e, PlayerStateTarget, zox_player_state_play_trigger);
     }
 }

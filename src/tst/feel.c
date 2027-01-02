@@ -118,23 +118,22 @@ static void feel_keys(ecs* world, byte keys) {
     feel_key(world, zox_key_space, !!(keys & feel_jump));
 }
 
-// the terrain's heights made a case's ground, up its +z as steep as it says
+// a case's ground, up its +z as steep as it says: the terrain's rule while it's on
+static const feel_case* feel_ground_case;
+
+static float feel_ground_rule(lint seed, float2 size, float2 at) {
+    (void) seed;
+    return 100 + (feel_ground_case->ground == feel_bumps ? 0.7f * sinf(at.x * 0.7f) * cosf(at.y * 0.55f) :
+        (at.y - size.y / 2) * tanf(feel_ground_case->slope * degreesToRadians));
+}
+
 static void feel_ground(ecs* world, entity terrain, const feel_case* c) {
-    PolyHeights* heights = zox_getm(terrain, PolyHeights);
-    const int2 cells = zox_getv(terrain, PolyCells);
-    const float2 size = zox_getv(terrain, Size2);
-    for (int z = 0; z <= cells.y; z++) {
-        for (int x = 0; x <= cells.x; x++) {
-            const float px = size.x * x / cells.x, pz = size.y * z / cells.y;
-            heights->value[x + z * (cells.x + 1)] = 100 + (c->ground == feel_bumps ?
-                0.7f * sinf(px * 0.7f) * cosf(pz * 0.55f) : (pz - size.y / 2) * tanf(c->slope * degreesToRadians));
-        }
-    }
+    feel_ground_case = c;
+    set_poly_terrain_rule(world, terrain, feel_ground_rule);
 }
 
 static float feel_height(ecs* world, entity terrain, float3 at) {
-    const float3 local = float3_sub(at, zox_getv(terrain, Position3D));
-    return zox_getv(terrain, Position3D).y + collider_height_at(zox_get(terrain, PolyHeights)->value, zox_getv(terrain, PolyCells), zox_getv(terrain, Size2), local.x, local.z);
+    return poly_height_at(world, terrain, at, NULL);
 }
 
 static float feel_angle(float3 a, float3 b) {
@@ -281,10 +280,12 @@ static byte zox_tst_zeland_feel_ready(ecs* world) {
         if (feel_file) {
             fprintf(feel_file, "case,time,x,y,z,vx,vy,vz,move_x,move_z,front_x,front_z,grounded,eye_x,eye_y,eye_z,look_x,look_y,look_z\n");
         }
-        // nothing in its way
-        zox_each_begin(Loose3D);
-        zox_delete(e);
+        // nothing in its way: none of what's on the land, nothing more grows, and no more of it than it walks on
+        zox_remove(terrain, ZelandWild);
+        zox_each_begin(ZelandOf);
+            zox_delete(e);
         zox_each_end();
+        terrain_lod_far = 3;
     }
     if (feel_at < 0 || feel_time >= feel_hold + feel_after) {
         if (feel_at >= 0) {

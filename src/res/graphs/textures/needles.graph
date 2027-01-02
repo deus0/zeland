@@ -1,0 +1,7 @@
+# a fir's needles: short strokes that hang, light on their tips, dark between. Light, its colour its material's
+texture needles size=64 tile=1
+fill color=188,196,184
+clouds color=150,164,150 count=3 amount=0.5 cover=0.5
+scratches color=108,126,112 count=70 length=9 width=3 turn=90 fan=24 amount=0.7
+scratches color=240,246,226 count=70 length=7 width=2 turn=90 fan=24 amount=0.75
+vary amount=6

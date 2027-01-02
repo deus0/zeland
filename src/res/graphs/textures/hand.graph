@@ -1,0 +1,10 @@
+# the button that picks up and puts down: a mitten. Places are pixels of 32 by 32, y up
+texture hand size=32
+
+swatch ink color=28,24,46
+swatch paper color=250,246,234
+
+box palm_ink position=7,3 size=18,24 color=ink round=8 shade=0
+box thumb_ink position=2,10 size=9,12 color=ink round=4 shade=0
+box palm position=9,5 size=14,20 color=paper round=6 shade=0
+box thumb position=4,12 size=7,8 color=paper round=3 shade=0

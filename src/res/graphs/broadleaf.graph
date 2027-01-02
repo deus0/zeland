@@ -1,0 +1,42 @@
+# a broad leaved tree, 3 metres: a bowed trunk, boughs out to round clumps of leaves, tufts of them standing off
+build broadleaf
+roll boughs=3,2,4,1 crown=0.72,0.62,0.82 lean=0.08,-0.2,0.2 tufts=30,22,38,1
+value seed=1 tall=3 bark=164,112,80 leaf=158,208,84
+texture bark_skin from=trunk
+texture leaf_skin from=leaves
+material bark_look texture=bark_skin color=$bark
+material leaf_look texture=leaf_skin color=$leaf brightness=1.1
+value fork=$tall*0.42
+
+tube trunk points=0,-0.3,0,$lean*0.3,$fork*0.5,0.03,$lean,$fork,0,$lean*0.8,$tall*0.66,0 thick=0.3 sides=7 steps=2 end=0.45
+tube root points=0,0.16,0,0.16,0.06,0,0.36,-0.1,0 thick=0.16 sides=5 steps=2 end=0.35
+repeat of=root count=5 turn=0,72,0
+jitter of=root turn=0,20,0 size=0.25 seed=$seed
+combine timber of=trunk,root
+each i=1,$boughs
+value way=360/$boughs*$i+random($seed*31+$i,-22,22) far=random($seed*17+$i,0.58,0.74) up=$tall*random($seed*13+$i,0.54,0.66)
+tube bough points=$lean,$fork*0.9,0,$lean+sin($way)*$far*0.6,$up*0.82,cos($way)*$far*0.6,$lean+sin($way)*$far,$up,cos($way)*$far thick=0.13 sides=5 steps=2 end=0.5
+combine timber of=timber,bough
+ball clump at=$lean+sin($way)*$far,$up-0.3,cos($way)*$far size=$crown*random($i+$seed,1.2,1.5),$crown*1.05,$crown*random($i*3+$seed,1.2,1.5) sides=8
+combine clumps of=clump if=less($i,2)
+combine clumps of=clumps,clump if=less(1,$i)
+next
+ball crest at=$lean,$tall*0.5,0 size=$crown*2.1,$tall*0.47,$crown*2.1 sides=10
+combine clumps of=clumps,crest
+uv mapping of=timber as=round size=0.7
+apply material of=timber material=bark_look
+roughen of=clumps amount=0.05 seed=$seed
+
+box tuft at=0,-0.02,0.06 size=0.26,0.04,0.34
+taper of=tuft to=0.25 axis=z
+scatter strewn of=tuft onto=clumps count=$tufts seed=$seed scale=0.8,1.5
+jitter of=strewn turn=30,60,30 seed=$seed+1
+combine foliage of=clumps,strewn
+paint of=foliage color=108,126,136 to=255,255,236 axis=y
+vary of=foliage amount=0.14 seed=$seed
+uv mapping of=foliage as=box size=0.9
+apply material of=foliage material=leaf_look
+generate mesh wood of=timber
+spawn mesh of=wood solid=no
+generate mesh leaves of=foliage
+spawn mesh of=leaves solid=no

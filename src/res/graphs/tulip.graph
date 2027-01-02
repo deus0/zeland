@@ -1,0 +1,32 @@
+# a clump of tulips: one cup each on a straight stem, long leaves standing round it
+build tulip
+roll heads=3,2,5,1 cup=0.05,0.042,0.058
+value seed=1 petal=236,96,92 green=104,166,84
+texture skin from=petal
+material petal_look texture=skin color=$petal brightness=1.1
+material green_look texture=skin color=$green
+
+each i=1,$heads
+value way=360/$heads*$i+random($seed*31+$i,-30,30) far=random($seed*17+$i,0.04,0.17) up=random($seed*13+$i,0.24,0.38)
+tube stem points=sin($way)*$far*0.6,-0.05,cos($way)*$far*0.6,sin($way)*$far,$up+0.01,cos($way)*$far thick=0.022 sides=4
+revolve cup_one points=0,0,$cup*0.8,0.018,$cup,0.05,$cup*0.86,0.09,$cup*0.62,0.07,0,0.03 sides=6
+transform of=cup_one at=sin($way)*$far,$up,cos($way)*$far
+box leaf at=0.02,0,0 size=0.05,$up*0.8,0.014
+taper of=leaf to=0.2 axis=y
+transform of=leaf turn=0,0,-14
+repeat of=leaf count=2 turn=0,180,0
+transform of=leaf at=sin($way)*$far*0.7,-0.02,cos($way)*$far*0.7 turn=0,$way,0
+combine green of=stem,leaf if=less($i,2)
+combine green of=green,stem,leaf if=less(1,$i)
+combine cups of=cup_one if=less($i,2)
+combine cups of=cups,cup_one if=less(1,$i)
+next
+paint of=cups color=255,255,255 to=255,236,206 axis=y
+vary of=cups amount=0.08 seed=$seed
+uv mapping of=green as=box size=0.3
+uv mapping of=cups as=box size=0.3
+apply material of=green material=green_look
+apply material of=cups material=petal_look
+combine whole of=green,cups
+generate mesh drawn of=whole
+spawn mesh of=drawn solid=no

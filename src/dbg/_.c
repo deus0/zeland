@@ -1,5 +1,6 @@
 #include "looks.c"
 #include "trees.c"
+#include "life.c"
 
 static void process_launch_zeland(iter* it) {
     zox_sys_world();
@@ -13,6 +14,10 @@ static void process_launch_zeland(iter* it) {
             ZelandTrees trees = { .shot = 0 };
             snprintf(trees.out, sizeof(trees.out), "%s", argv[2]);
             zox_set_ptr(e, ZelandTrees, trees);
+        } else if (!strcmp(argv[1], "--zeland-life")) {
+            ZelandLife life = { .shot = 0 };
+            snprintf(life.out, sizeof(life.out), "%s", argv[2]);
+            zox_set_ptr(e, ZelandLife, life);
         } else {
             ZelandLooks looks = { .look = -1 };
             snprintf(looks.out, sizeof(looks.out), "%s", argv[2]);
@@ -24,6 +29,7 @@ static void process_launch_zeland(iter* it) {
 void zox_debug_zeland(ecs* world) {
     zoxd(ZelandLooks);
     zoxd(ZelandTrees);
+    zoxd(ZelandLife);
     zoxd_tag(ZelandTreeShown);
     zox_system_1(
         zeland_looks_system,
@@ -35,7 +41,12 @@ void zox_debug_zeland(ecs* world) {
         zoxp_dbg_end,
         [out] zoxgame.ZelandTrees
     );
-    static const char* launch_args[] = { "--zeland-looks", "--zeland-trees" };
-    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 2);
+    zox_system_1(
+        zeland_life_system,
+        zoxp_dbg_end,
+        [out] zoxgame.ZelandLife
+    );
+    static const char* launch_args[] = { "--zeland-looks", "--zeland-trees", "--zeland-life" };
+    spawn_launch_args(world, zox_lookup(world, "zoxgame"), launch_args, 3);
     zox_on_add(process_launch_zeland, [none] args.ArgInvoke);
 }

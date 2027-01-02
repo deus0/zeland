@@ -1,0 +1,35 @@
+# a birch, 3 metres: a slim pale trunk in one long crown, twigs low on it, tufts standing off
+build birch
+roll wide=0.5,0.44,0.56 lean=0.08,-0.16,0.16 twigs=2,1,3,1 tufts=30,22,38,1 waist=0.84,0.74,0.92
+value seed=1 tall=3 bark=244,232,214 leaf=232,212,84
+texture bark_skin from=birch
+texture leaf_skin from=leaves
+material bark_look texture=bark_skin color=$bark
+material leaf_look texture=leaf_skin color=$leaf brightness=1.1
+
+tube timber points=0,-0.3,0,$lean*0.2,$tall*0.25,0.02,$lean,$tall*0.7,0 thick=0.19 sides=6 steps=2 end=0.5
+each i=1,$twigs
+value way=random($seed*31+$i,0,360) up=$tall*random($seed*13+$i,0.16,0.26)
+tube twig points=0,$up,0,sin($way)*0.14,$up+0.1,cos($way)*0.14,sin($way)*0.24,$up+0.24,cos($way)*0.24 thick=0.06 sides=4 steps=2 end=0.5
+combine timber of=timber,twig
+next
+uv mapping of=timber as=round size=0.6
+apply material of=timber material=bark_look
+
+ball low at=$lean*0.6,$tall*0.24,0 size=$wide*2,$tall*0.44,$wide*2 sides=8
+ball high at=$lean,$tall*0.44,0 size=$wide*2*$waist,$tall*0.56,$wide*2*$waist sides=8
+combine clumps of=low,high
+roughen of=clumps amount=0.04 seed=$seed
+box tuft at=0,-0.02,0.05 size=0.2,0.04,0.28
+taper of=tuft to=0.25 axis=z
+scatter strewn of=tuft onto=clumps count=$tufts seed=$seed scale=0.8,1.5
+jitter of=strewn turn=30,60,30 seed=$seed+1
+combine foliage of=clumps,strewn
+paint of=foliage color=128,126,124 to=255,255,236 axis=y
+vary of=foliage amount=0.14 seed=$seed
+uv mapping of=foliage as=box size=0.9
+apply material of=foliage material=leaf_look
+generate mesh wood of=timber
+spawn mesh of=wood solid=no
+generate mesh leaves of=foliage
+spawn mesh of=leaves solid=no

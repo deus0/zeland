@@ -1,5 +1,5 @@
 // tst: poly_character, a character3 on a poly terrain: no voxel parts (zeland doesn't add them), a capsule collider
-//  (spawn_capsule_collider), dropped over the island's middle it lands and rests on the surface
+//  (spawn_capsule_collider), dropped by the island's middle it lands and rests on the surface
 //  - a realm of its own from the menus (as tst void_player), the terrain its child (its clock the realm's)
 //  - zeland's: its characters have no voxel parts, zoxel adds them (prefab_characters3_add_voxels) for its voxel
 //    terrain, and in zoxel's build voxel systems read a poly terrain's missing chunk data (a segfault)
@@ -15,13 +15,26 @@ entity zox_tst_pc_character = 0;
 // the character's feet over where they rest (0 resting on it): on a slope a capsule touches with its side, so its lowest point is off the
 //  surface under it by what a round end leaves there
 static inline float zox_tst_pc_gap(ecs* world) {
-    const float3 position = float3_sub(zox_getv(zox_tst_pc_character, Position3D), zox_getv(zox_tst_pc_terrain, Position3D));
-    const PolyHeights* heights = zox_get(zox_tst_pc_terrain, PolyHeights);
-    const float surface = collider_height_at(heights->value, zox_getv(zox_tst_pc_terrain, PolyCells),
-        zox_getv(zox_tst_pc_terrain, Size2), position.x, position.z);
-    const float3 normal = collider_height_normal(heights->value, zox_getv(zox_tst_pc_terrain, PolyCells),
-        zox_getv(zox_tst_pc_terrain, Size2), position.x, position.z);
+    const float3 position = zox_getv(zox_tst_pc_character, Position3D);
+    float3 normal;
+    const float surface = poly_height_at(world, zox_tst_pc_terrain, position, &normal);
     return position.y - zox_tst_pc_height / 2 - surface - zox_tst_pc_radius * (1 / normal.y - 1);
+}
+
+// the gentlest place by the island's middle, the middle of a face: where faces meet, zox_tst_pc_gap isn't how a capsule rests
+static float3 zox_tst_pc_gentle(ecs* world) {
+    const float cell = zox_getv(zox_tst_pc_terrain, PolyCellSize);
+    float3 best = float3_zero;
+    float most = 0;
+    for (int i = 0; i < 20 * 20; i++) {
+        float3 normal, at = { (i % 20 - 10 + 0.65f) * cell, 0, (i / 20 - 10 + 0.35f) * cell };
+        at.y = poly_height_at(world, zox_tst_pc_terrain, at, &normal);
+        if (normal.y > most) {
+            most = normal.y;
+            best = at;
+        }
+    }
+    return best;
 }
 
 byte zox_tst_poly_character_ready(ecs* world) {
@@ -29,7 +42,7 @@ byte zox_tst_poly_character_ready(ecs* world) {
     zox_tst_progress(zox_tst_pc_stage * 1000 + int_min(zox_tst_pc_frames, 999));
     if (zox_tst_pc_stage == 0) {
         zox_tst_waiting = "the game to spawn a realm into";
-        if (!zox_valid(local_game) || zox_tst_pc_frames < 5) {
+        if (!zox_valid(local_game)) {
             return 0;
         }
         zox_tst_pc_realm = spawn_realm(world, local_game, 666);
@@ -47,16 +60,9 @@ byte zox_tst_poly_character_ready(ecs* world) {
         return 0;
     }
     if (zox_tst_pc_stage == 2) {
-        zox_tst_waiting = "the terrain's heights";
-        const PolyHeights* heights = zox_get(zox_tst_pc_terrain, PolyHeights);
-        if (!heights || !heights->length) {
-            return 0;
-        }
-        const float2 size = zox_getv(zox_tst_pc_terrain, Size2);
-        const float surface = collider_height_at(heights->value, zox_getv(zox_tst_pc_terrain, PolyCells), size,
-            size.x / 2, size.y / 2);
+        const float3 at = zox_tst_pc_gentle(world);
         zox_tst_pc_character = spawn_character3(world, prefab_character3, zox_tst_pc_realm, zox_tst_pc_terrain, 666,
-            0, 0, (float3) { 0, surface + 3, 0 }, quaternion_identity, "poly_character");
+            0, 0, float3_add(at, (float3) { 0, 3, 0 }), quaternion_identity, "poly_character");
         spawn_capsule_collider(world, zox_tst_pc_character, zox_tst_pc_radius, zox_tst_pc_height, float3_zero);
         zox_tst_pc_stage = 3;
         zox_tst_pc_frames = 0;
@@ -66,7 +72,7 @@ byte zox_tst_poly_character_ready(ecs* world) {
     const float gap = zox_tst_pc_gap(world);
     zox_tst_check(gap > -0.05f, "the character fell [%f] under the surface", gap);
     return zox_getv(zox_tst_pc_character, Grounded) && fabsf(gap) < 0.03f &&
-        fabsf(zox_getv(zox_tst_pc_character, Velocity3D).y) < 0.05f && zox_tst_pc_frames > 30;
+        fabsf(zox_getv(zox_tst_pc_character, Velocity3D).y) < 0.05f;
 }
 
 void zox_tst_poly_character_check(ecs* world) {

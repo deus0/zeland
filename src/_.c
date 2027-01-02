@@ -1,6 +1,9 @@
 // Game Directory
-// zeland: walks a poly terrain (the engine's src/terrains/poly), no voxels; a capsule character on the island, an orbit camera
+// zeland: walks a poly terrain (the engine's src/terrains/poly), no voxels; a capsule character on islands that go on for ever, an orbit camera
 #include "set/feel.c"
+#include "set/land.c"
+#include "folk/_.c"
+#include "wild/_.c"
 #include "eve/_.c"
 #include "dbg/_.c"
 #ifdef zox_tests
@@ -30,9 +33,7 @@ void import_zoxgame(ecs* world) {
     set_zeland_feel();
     capsule_front_shade = 1;    // its character has a face to show which way it's turned
     zox_game_camera_mode = zox_camera_state_third_person;
-    // a quarter of the usual land till it's in chunks (doc/todo.md), so it can be full of trees and rocks
-    poly_terrain_cells = (int2) { 128, 128 };
-    poly_terrain_size = (float2) { 256, 256 };
+    set_zeland_land();
     // its look, after A Short Hike: olive greens in warm light, darks never black, big flat pixels (5 of 1080p's) with no
     //  grain over them nor dark corners; its player's to change (Video tab)
     zox_disable_post_processing = 0;    // the engine has it off till a game turns it on
@@ -47,6 +48,8 @@ void import_zoxgame(ecs* world) {
     }
     zox_on_add(game_ui_players_ready_event, [none] players.PlayersReady);
     zox_on_add(game_sky_screen_ready_event, [none] apps.ScreenReady);
+    zox_folk_zeland(world);
+    zox_wild_zeland(world);
     zox_events_zeland(world);
     zox_debug_zeland(world);
 #ifdef zox_tests

@@ -1,0 +1,7 @@
+# a birch's bark: pale, its dark lines lying across it. Light, its colour its material's
+texture birch size=64 tile=1
+fill color=240,236,226
+clouds color=214,206,194 count=3 amount=0.5 cover=0.5
+scratches color=92,82,80 count=16 length=11 width=2.4 fan=8 amount=0.85
+scratches color=168,156,148 count=14 length=16 width=1.4 fan=6 amount=0.6
+vary amount=4

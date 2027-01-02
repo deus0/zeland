@@ -1,0 +1,7 @@
+# short grass in the sun: olive, lighter and darker in soft patches, a few blades
+texture meadow size=64 tile=1
+fill color=104,152,66
+clouds color=134,172,76 count=2 amount=0.55 cover=0.5
+clouds color=82,130,60 count=4 amount=0.45 cover=0.4 soft=0.4
+scratches color=150,184,88 count=40 length=5 width=1 turn=90 fan=30 amount=0.5
+vary amount=5

@@ -12,7 +12,7 @@
 
 ![A bear by a rock on a green hill, firs and a mountain behind](img/island.png)
 
-Zeland is young. There is an island to walk with a forest on it, and rocks to carry about. Climbing, gliding and things to collect are still to
+Zeland is young. There is an island to walk with a forest and flowers on it, others over the sea, folk to talk to, chickens, rocks to carry about and trees to headbutt. Climbing, gliding and things to collect are still to
 come: [what it's to be](doc/design.md), [what's next](doc/todo.md).
 
 ## Download
@@ -28,6 +28,7 @@ The newest build of each platform is on the [releases](https://github.com/deus0/
 | Space | jump |
 | Mouse | look around |
 | Left click | pick up the rock ahead, or put it down |
+| F | headbutt what's ahead |
 
 ## Build from Source
 
@@ -51,9 +52,9 @@ make run
 
 | Folder | Holds |
 | :--- | :--- |
-| `src/` | zeland: its land, trees and rocks, its tests, its icons |
+| `src/` | zeland: its land, what grows and lives on it, its tests, its icons |
 | `doc/` | what it's to be, and what's next |
-| `bsh/` | pictures of it: `bash bsh/looks.sh`, `bash bsh/trees.sh` |
+| `bsh/` | pictures of it: `bash bsh/looks.sh`, `bash bsh/trees.sh`, `bash bsh/life.sh` |
 | `zox/` | the engine, at the commit zeland was tested with |
 
 Its code is small, a good one to start your own 3D game from: [how to make a game](https://github.com/deus0/zox/blob/master/doc/howto/game.md).

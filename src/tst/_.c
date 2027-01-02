@@ -14,7 +14,8 @@ void zox_tst_zeland_boot_check(ecs* world) {
     zox_tst_check(zox_valid(realm), "no realm");
     zox_tst_check(!zox_valid(zox_get_child_by_id(world, realm, zox_id(Terrain))), "a voxel terrain spawned");
     const entity terrain = zox_get_child_by_id(world, realm, zox_id(PolyTerrain));
-    zox_tst_check(zox_valid(terrain) && zox_getv(terrain, MeshRenderCount) > 0, "the realm has no uploaded poly terrain");
+    const entity chunk = zox_valid(terrain) ? find_poly_chunk(world, terrain, int2_zero) : 0;
+    zox_tst_check(chunk && zox_getv(chunk, MeshRenderCount) > 0, "the realm has no poly terrain with its chunks uploaded");
     const entity character = zox_get_link(world, player, CharacterLink);
     zox_tst_check(zox_valid(character) && zox_get_link(world, character, ColliderLink), "no character with a capsule");
     zox_tst_check(zox_valid(camera) && zox_getv(camera, CameraState) == zox_camera_state_third_person &&
@@ -120,9 +121,7 @@ void zox_tst_zeland_walk_check(ecs* world) {
     const float3 facing = float4_rotate_float3(zox_getv(character, Rotation3D), (float3) { 0, 0, is_camera_positive_z ? 1 : -1 });
     zox_tst_check(facing.z < -0.9f, "it doesn't face where it walked (facing [%f %f %f])", facing.x, facing.y, facing.z);
     const entity terrain = zox_get_link(world, character, TerrainLink);
-    const float3 local = float3_sub(position, zox_getv(terrain, Position3D));
-    const float ground = collider_height_at(zox_get(terrain, PolyHeights)->value, zox_getv(terrain, PolyCells),
-        zox_getv(terrain, Size2), local.x, local.z);
+    const float ground = poly_height_at(world, terrain, position, NULL);
     zox_tst_check(position.y - 0.5f > ground - 0.05f, "it's under the ground");
     const float distance = float3_length(float3_sub(zox_getv(camera, Position3D), position));
     zox_tst_check(distance > 2 && distance < 12, "the camera didn't follow (distance [%f])", distance);
@@ -144,16 +143,24 @@ void zox_tst_zeland_walk_check(ecs* world) {
 #include "move_feel_turn.c"
 #include "poly_character.c"
 #include "rocks.c"
+#include "life.c"
 #include "feel.c"
+#include "explore.c"
+#include "again.c"
 
 void zox_tsts_zeland(ecs* world) {
     (void) world;
     zox_tst_add("zeland_boot", zox_tst_zeland_boot_ready, zox_tst_zeland_boot_check, 60);
     zox_tst_add("zeland_walk", zox_tst_zeland_walk_ready, zox_tst_zeland_walk_check, 60);
     zox_tst_set_seed("zeland_walk", 7);     // up a hill, over its creases, nothing in the way: others have a boulder there
+    zox_tst_add("zeland_explore", zox_tst_zeland_explore_ready, zox_tst_zeland_explore_check, 150);
+    zox_tst_set_seed("zeland_explore", 7);
+    zox_tst_add("zeland_again", zox_tst_zeland_again_ready, zox_tst_zeland_again_check, 60);
+    zox_tst_set_seed("zeland_again", 7);
     zox_tsts_move_feel_turn(world);
     zox_tsts_poly_character(world);
     zox_tsts_zeland_rocks();
+    zox_tsts_zeland_life();
     zox_tsts_zeland_feel();
     zox_tst_add("zeland_player_views", zox_tst_zeland_player_views_ready, zox_tst_zeland_player_views_check, 60);
 }

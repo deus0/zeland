@@ -1,0 +1,5 @@
+# old snow: white, blue in its hollows
+texture firn size=64 tile=1
+fill color=238,241,247
+clouds color=210,220,238 count=3 amount=0.5 cover=0.45
+vary amount=3

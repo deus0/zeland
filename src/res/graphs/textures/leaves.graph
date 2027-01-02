@@ -1,0 +1,8 @@
+# a crown's leaves, broad and round, lying over each other: light on some, dark between. Light, its colour its material's
+texture leaves size=64 tile=1
+fill color=190,194,182
+clouds color=150,160,142 count=3 amount=0.5 cover=0.5
+scratches color=112,124,104 count=50 length=6 width=5 amount=0.6
+scratches color=232,236,214 count=60 length=5 width=4 amount=0.7
+scratches color=255,255,234 count=26 length=3 width=3 amount=0.75
+vary amount=5

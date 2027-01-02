@@ -9,7 +9,7 @@ What's to build is in [the todo](todo.md), its place among the games in [games.m
 ## What it is
 - **Fun**: moving about is a joy by itself, before there's anything to do
 - **Cozy**: warm, bright and gentle
-- **An adventure**: an island to explore, small enough to know and full enough to surprise
+- **An adventure**: an island to explore, small enough to know and full enough to surprise, with others over the sea
 - **A collector**: things to find all over it, and a reason to look behind every rock
 - **Heart warming**: small moments with others, that stay with you after
 
@@ -33,10 +33,12 @@ The main four, and what each is loved for:
 ## How it plays
 - Third person, walking, running and jumping over smooth land; climbing, gliding and sliding to come
 - One action button picks up what's ahead and puts it down
+- Another headbutts it (F, a gamepad's B, or its touch button): a tree shakes, drops leaves and sometimes apples, a rock rolls, a chicken or a neighbour is shoved
+- Its folk are chibi animals with a name and things of their own to say, in a bubble over them as you stand by; chickens wander, peck and run off as you come near
 - Its character is chibi, between Lil Gator Game, A Short Hike and Animal Crossing
 
 ## To decide
 - What's collected, and what it's for
-- Who lives on the island, and who the player is to them
+- Who the player is to those who live there, and what they want
 - Whether it has an end to reach, as A Short Hike's peak, or goes on day by day, as Animal Crossing
 - How long it is

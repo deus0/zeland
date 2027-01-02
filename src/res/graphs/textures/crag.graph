@@ -1,0 +1,7 @@
+# bare rock: pale and a little pink, in beds, drawn cracks
+texture crag size=64 tile=1
+fill color=148,136,130
+clouds color=172,158,148 count=3 stretch=3 amount=0.6 cover=0.5
+clouds color=116,106,108 count=4 stretch=4 amount=0.5 cover=0.35 soft=0.3
+scratches color=96,88,94 count=9 length=16 width=1 turn=10 fan=50 amount=0.6
+vary amount=6
